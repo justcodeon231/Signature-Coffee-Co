@@ -1,0 +1,6 @@
+{
+  "name": "Signature Coffee Co",
+  "description": "Specialty coffee, handcrafted breakfasts, and fresh pastries in the heart of Berea, East London.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
