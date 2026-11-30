@@ -4,21 +4,31 @@
   --font-serif: var(--font-playfair), serif;
   --font-sans: var(--font-jakarta), sans-serif;
 
-  --color-coffee-900: #1A1512; /* Darker near-black for hero */
+  --color-coffee-900: #1A1512; /* Deep espresso hero/footer */
   --color-coffee-800: #2C241E; /* Primary text */
-  --color-coffee-700: #4A3728; /* Brand brown */
-  --color-coffee-600: #6B5E55; /* Muted brown */
+  --color-coffee-700: #4A3728; /* Brand roast brown */
+  --color-coffee-600: #6B5E55; /* Muted warm brown */
+  --color-coffee-200: #E8D9C5; /* Warm latte highlight */
   --color-coffee-100: #F3E9DC; /* Crema */
-  --color-coffee-50: #FDFCFB;  /* Background off-white */
-  
-  --color-accent-sand: #D4A373; /* Golden accent */
-  --color-accent-sage: #8E9775; /* Keep sage for variety if needed, but focus on sand */
-  
-  --color-border-beige: #E5E1DA; /* Theme border color */
+  --color-coffee-50: #FDFCFB;  /* Warm off-white */
+
+  --color-accent-sand: #D4A373; /* Golden crema accent */
+  --color-accent-sage: #8E9775; /* Natural botanical accent */
+
+  --color-border-beige: #E5E1DA; /* Theme border */
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif;
+  }
+
+  ::selection {
+    background-color: #D4A373;
+    color: #1A1512;
   }
 }

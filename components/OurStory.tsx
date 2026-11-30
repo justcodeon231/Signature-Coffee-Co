@@ -1,46 +1,111 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'motion/react';
+import { siteConfig } from '@/lib/site-config';
 
 export default function OurStory() {
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section id="story" className="py-24 bg-white overflow-hidden scroll-mt-24">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div className="order-2 lg:order-1 relative">
-            <div className="relative aspect-square rounded-[3rem] overflow-hidden shadow-2xl">
-              <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2042&auto=format&fit=crop"
-                alt="Founder of Signature Coffee Co"
-                className="w-full h-full object-cover"
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          {/* Story Visuals */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6 }}
+            className="order-2 lg:order-1 relative"
+          >
+            <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl">
+              <Image
+                src="/images/story-sign-muffin.jpg"
+                alt="Signature Coffee Co wooden counter and freshly baked muffin in Berea, East London"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
             </div>
-            <div className="absolute -top-10 -right-10 w-48 h-48 bg-coffee-100 rounded-full flex flex-col items-center justify-center text-coffee-900 border-8 border-white hidden md:flex">
-              <span className="text-4xl font-serif font-bold italic">Est.</span>
-              <span className="text-2xl font-bold">2018</span>
+
+            {/* Official Est. 2025 Brand Stamp */}
+            <div className="absolute -top-8 -right-6 w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden bg-white border-8 border-white shadow-xl hidden sm:block">
+              <Image
+                src="/images/logo-emblem.jpg"
+                alt="Signature Coffee Co — Coffee Textured to Perfection — Est. 2025"
+                fill
+                sizes="176px"
+                className="object-cover"
+              />
             </div>
-          </div>
-          <div className="order-1 lg:order-2">
-            <h2 className="text-4xl md:text-5xl font-serif mb-8">It Started With A Single Bean</h2>
-            <div className="space-y-6 text-coffee-900/70 text-lg leading-relaxed">
+
+            {/* Inset Branded Mug Accent */}
+            <div className="absolute -bottom-6 -left-6 w-40 h-40 rounded-3xl overflow-hidden border-4 border-white shadow-xl hidden md:block">
+              <Image
+                src="/images/coffee-branded-mugs.jpg"
+                alt="Signature Coffee Co ceramic mugs served on a wooden tray"
+                fill
+                sizes="160px"
+                className="object-cover"
+              />
+            </div>
+          </motion.div>
+
+          {/* Marv's Story */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6 }}
+            className="order-1 lg:order-2"
+          >
+            <p className="text-accent-sand text-[11px] font-bold uppercase tracking-[0.3em] mb-4">
+              Our Story • Est. {siteConfig.established}
+            </p>
+            <h2 className="text-4xl md:text-5xl font-serif mb-8 text-coffee-900 leading-tight">
+              Marv&apos;s Craft: Coffee Textured to Perfection
+            </h2>
+            <div className="space-y-5 text-coffee-900/75 text-base md:text-lg leading-relaxed">
               <p>
-                Founded in 2018, Signature Coffee Co was born out of a simple love for the craft. We believed that Berea deserved more than just a quick caffeine fix&mdash;it deserved a destination.
+                Founded in {siteConfig.established} by <strong className="text-coffee-900 font-semibold">Marv</strong>,
+                Signature Coffee Co grew out of a genuine love for specialty espresso and the
+                easy-going warmth of the Eastern Cape. Right from our wooden counter at{' '}
+                <strong className="text-coffee-900 font-semibold">19 Pearce Street in Berea</strong>,
+                the goal has always been simple: dial in every shot, texture every pour to silky
+                perfection, and greet every guest like a regular.
               </p>
               <p>
-                Our journey began with a mission to bridge the gap between specialty coffee culture and neighbourhood hospitality. We source only the finest single-origin beans and treat every cup as a work of art.
+                What started as a sunlit timber-deck coffee spot — pairing velvety flat whites and
+                iced lattes with freshly baked muffins, flaky gourmet pies, and hearty café bites —
+                soon grew beyond four walls. Today, Marv and the team take that exact same café
+                standard on the road, rolling our Italian espresso bar straight to floodlit padel
+                courts, corporate mornings, weddings, and community gatherings across East London.
               </p>
-              <p className="font-serif italic text-2xl text-coffee-900 mt-8">
-                &quot;We don&apos;t just serve coffee; we serve moments of peace in a busy world.&quot;
-              </p>
-              <div className="flex items-center gap-4 pt-6">
-                <div className="w-12 h-12 rounded-full bg-coffee-900 flex items-center justify-center text-white font-serif italic text-xl">SC</div>
+              <blockquote className="font-serif italic text-2xl text-coffee-900 border-l-4 border-accent-sand pl-6 py-1 my-8">
+                &ldquo;Whether we&apos;re pouring on our Berea deck or pulling shots at your event,
+                every cup is textured to perfection.&rdquo;
+              </blockquote>
+
+              <div className="flex items-center gap-4 pt-2">
+                <div className="relative w-14 h-14 rounded-full overflow-hidden border border-border-beige bg-white shrink-0">
+                  <Image
+                    src="/images/logo.jpg"
+                    alt="Signature Coffee Co Emblem"
+                    fill
+                    sizes="56px"
+                    className="object-cover"
+                  />
+                </div>
                 <div>
-                  <p className="font-bold text-coffee-900 uppercase tracking-widest text-sm">Signature Coffee Co Team</p>
-                  <p className="text-xs text-coffee-900/50">Quality • Community • Hospitality</p>
+                  <p className="font-bold text-coffee-900 uppercase tracking-widest text-sm">
+                    Marv &amp; The Signature Coffee Co Crew
+                  </p>
+                  <p className="text-xs text-coffee-900/55">
+                    Berea, East London • Café &amp; Mobile Espresso Bar
+                  </p>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
+import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import TrustBar from '@/components/TrustBar';
 import FeaturedMenu from '@/components/FeaturedMenu';
 import Gallery from '@/components/Gallery';
-import Events from '@/components/Events';
 import PrivateBookings from '@/components/PrivateBookings';
 import WorkFromCoffee from '@/components/WorkFromCoffee';
 import OurStory from '@/components/OurStory';
@@ -16,22 +16,24 @@ import StickyMobileBar from '@/components/StickyMobileBar';
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Hero />
-      <TrustBar />
-      <FeaturedMenu />
-      <Gallery />
-      <Events />
-      <PrivateBookings />
-      <WorkFromCoffee />
-      <OurStory />
-      <Reviews />
-      <InstagramFeed />
-      <Location />
-      <FAQ />
-      <Contact />
+    <>
+      <Navbar />
+      <main className="min-h-screen">
+        <Hero />
+        <TrustBar />
+        <FeaturedMenu />
+        <Gallery />
+        <PrivateBookings />
+        <WorkFromCoffee />
+        <OurStory />
+        <Reviews />
+        <InstagramFeed />
+        <Location />
+        <FAQ />
+        <Contact />
+      </main>
       <Footer />
       <StickyMobileBar />
-    </main>
+    </>
   );
 }

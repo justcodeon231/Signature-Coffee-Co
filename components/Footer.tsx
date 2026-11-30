@@ -1,74 +1,162 @@
-'use client';
-
-import { Instagram, Facebook, Twitter, MapPin, Clock, Mail, MessageSquare } from 'lucide-react';
+import Image from 'next/image';
+import { Instagram, Facebook, MessageSquare, MapPin } from 'lucide-react';
+import { siteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
 export default function Footer() {
   return (
-    <footer className="bg-coffee-900 text-white pt-24 pb-32">
+    <footer className="bg-coffee-900 text-white pt-20 pb-32 md:pb-16">
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          {/* Brand & Socials */}
           <div>
-            <h3 className="text-3xl font-serif mb-6">Signature Coffee Co</h3>
-            <p className="text-white/50 mb-8 leading-relaxed">
-              East London&apos;s favourite neighbourhood coffee experience. Specialty coffee, handcrafted breakfasts, and fresh pastries.
+            <div className="flex items-center gap-3 mb-5">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-white p-0.5 shrink-0">
+                <Image
+                  src="/images/logo.jpg"
+                  alt={`${siteConfig.name} Logo`}
+                  fill
+                  sizes="48px"
+                  className="object-cover rounded-full"
+                />
+              </div>
+              <div>
+                <h3 className="text-2xl font-serif leading-none">{siteConfig.name}</h3>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-accent-sand mt-1">
+                  Est. {siteConfig.established} • Berea
+                </p>
+              </div>
+            </div>
+            <p className="text-white/55 text-sm mb-6 leading-relaxed">
+              {siteConfig.tagline}. Specialty coffee, fresh bakes, and mobile espresso catering
+              from our home at {siteConfig.address.street}, {siteConfig.address.suburb}.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-coffee-100 hover:text-coffee-900 transition-all">
-                <Instagram className="w-5 h-5" />
+            <div className="flex gap-3">
+              <a
+                href={siteConfig.socials.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Signature Coffee Co on Instagram"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent-sand hover:text-coffee-900 transition-all"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-coffee-100 hover:text-coffee-900 transition-all">
-                <Facebook className="w-5 h-5" />
+              <a
+                href={siteConfig.socials.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Signature Coffee Co on Facebook"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent-sand hover:text-coffee-900 transition-all"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-coffee-100 hover:text-coffee-900 transition-all">
-                <Twitter className="w-5 h-5" />
+              <a
+                href={siteConfig.socials.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Signature Coffee Co on WhatsApp"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all"
+              >
+                <MessageSquare className="w-4 h-4" />
               </a>
             </div>
           </div>
 
+          {/* Quick Links */}
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-sm mb-6">Quick Links</h4>
-            <ul className="space-y-4 text-white/60 text-sm">
-              <li><a href="#" className="hover:text-coffee-100 transition-colors">Our Menu</a></li>
-              <li><a href="#" className="hover:text-coffee-100 transition-colors">Events</a></li>
-              <li><a href="#" className="hover:text-coffee-100 transition-colors">Private Bookings</a></li>
-              <li><a href="#" className="hover:text-coffee-100 transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-coffee-100 transition-colors">Location</a></li>
+            <h4 className="font-sans font-bold uppercase tracking-widest text-xs text-accent-sand mb-6">
+              Quick Links
+            </h4>
+            <ul className="space-y-3.5 text-white/65 text-sm">
+              <li>
+                <a href="#menu" className="hover:text-white transition-colors">
+                  Our Menu
+                </a>
+              </li>
+              <li>
+                <a href="#gallery" className="hover:text-white transition-colors">
+                  Visual Story
+                </a>
+              </li>
+              <li>
+                <a href="#mobile-events" className="hover:text-white transition-colors">
+                  Mobile Coffee Bar &amp; Bookings
+                </a>
+              </li>
+              <li>
+                <a href="#story" className="hover:text-white transition-colors">
+                  Marv&apos;s Story
+                </a>
+              </li>
+              <li>
+                <a href="#location" className="hover:text-white transition-colors">
+                  Location &amp; Hours
+                </a>
+              </li>
             </ul>
           </div>
 
+          {/* Trading Hours */}
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-sm mb-6">Trading Hours</h4>
-            <ul className="space-y-4 text-white/60 text-sm">
-              <li className="flex justify-between"><span>Mon - Fri</span> <span>07:00 - 17:00</span></li>
-              <li className="flex justify-between"><span>Saturday</span> <span>08:00 - 14:00</span></li>
-              <li className="flex justify-between"><span>Sunday</span> <span>08:00 - 13:00</span></li>
-              <li className="flex justify-between"><span>Public Hol.</span> <span>08:00 - 13:00</span></li>
+            <h4 className="font-sans font-bold uppercase tracking-widest text-xs text-accent-sand mb-6">
+              Trading Hours
+            </h4>
+            <ul className="space-y-3 text-white/65 text-sm">
+              {siteConfig.hours.map((row) => (
+                <li key={row.days} className="flex justify-between gap-4">
+                  <span>{row.shortDays}</span>
+                  <span className={row.closed ? 'text-white/40 italic' : 'text-white/90'}>
+                    {row.time}
+                  </span>
+                </li>
+              ))}
             </ul>
+            {siteConfig.holidayNotice.enabled && (
+              <p className="mt-5 text-xs text-accent-sand/90 bg-white/5 border border-accent-sand/25 rounded-xl p-3 leading-relaxed">
+                <strong>Holiday Closure:</strong> Closed {siteConfig.holidayNotice.dates}. Reopening
+                5 January.
+              </p>
+            )}
           </div>
 
+          {/* Community & Address */}
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-sm mb-6">Join Our Community</h4>
-            <p className="text-white/50 text-sm mb-6">Stay updated with weekly specials and community events via WhatsApp.</p>
-            <a 
-              href="https://wa.me/27662144637?text=Hi%20Signature%20Coffee%20Co,%20I'd%20like%20to%20join%20your%20WhatsApp%20community%20for%20updates!"
+            <h4 className="font-sans font-bold uppercase tracking-widest text-xs text-accent-sand mb-6">
+              Join Our Community
+            </h4>
+            <p className="text-white/55 text-sm mb-5 leading-relaxed">
+              Get daily café updates and see where our mobile espresso bar is popping up next via
+              WhatsApp.
+            </p>
+            <a
+              href={buildWhatsAppUrl(
+                "Hi Signature Coffee Co, I'd like to join your WhatsApp community for updates and mobile pop-ups!"
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-4 bg-coffee-100 text-coffee-900 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-white transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-coffee-100 text-coffee-900 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-white transition-all flex items-center justify-center gap-2 mb-5"
             >
               <MessageSquare className="w-4 h-4" />
-              Join Community
+              Join WhatsApp Community
+            </a>
+            <a
+              href={siteConfig.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-start gap-2 text-xs text-white/50 hover:text-white/80 transition-colors"
+            >
+              <MapPin className="w-4 h-4 text-accent-sand shrink-0 mt-0.5" />
+              <span>{siteConfig.address.full}</span>
             </a>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6 items-center">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 items-center">
           <p className="text-white/40 text-xs">
-            © 2026 Signature Coffee Co. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-          </div>
+          <p className="text-white/35 text-[11px] tracking-wider">
+            {siteConfig.address.street} • {siteConfig.address.suburb}, {siteConfig.address.city}
+          </p>
         </div>
       </div>
     </footer>
