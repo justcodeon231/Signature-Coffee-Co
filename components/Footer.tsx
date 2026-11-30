@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Instagram, Facebook, MessageSquare, MapPin } from 'lucide-react';
 import { siteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
@@ -9,7 +10,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand & Socials */}
           <div>
-            <div className="flex items-center gap-3 mb-5">
+            <Link href="/" className="flex items-center gap-3 mb-5 group">
               <div className="relative w-12 h-12 rounded-full overflow-hidden bg-white p-0.5 shrink-0">
                 <Image
                   src="/images/logo.jpg"
@@ -20,12 +21,14 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <h3 className="text-2xl font-serif leading-none">{siteConfig.name}</h3>
+                <h3 className="text-2xl font-serif leading-none group-hover:text-accent-sand transition-colors">
+                  {siteConfig.name}
+                </h3>
                 <p className="text-[10px] uppercase tracking-[0.25em] text-accent-sand mt-1">
                   Est. {siteConfig.established} • Berea
                 </p>
               </div>
-            </div>
+            </Link>
             <p className="text-white/55 text-sm mb-6 leading-relaxed">
               {siteConfig.tagline}. Specialty coffee, fresh bakes, and mobile espresso catering
               from our home at {siteConfig.address.street}, {siteConfig.address.suburb}.
@@ -61,36 +64,36 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Explore Pages */}
           <div>
             <h4 className="font-sans font-bold uppercase tracking-widest text-xs text-accent-sand mb-6">
-              Quick Links
+              Explore
             </h4>
             <ul className="space-y-3.5 text-white/65 text-sm">
               <li>
-                <a href="#menu" className="hover:text-white transition-colors">
+                <Link href="/menu" className="hover:text-white transition-colors">
                   Our Menu
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-white transition-colors">
-                  Visual Story
-                </a>
+                <Link href="/gallery" className="hover:text-white transition-colors">
+                  Photo Gallery
+                </Link>
               </li>
               <li>
-                <a href="#mobile-events" className="hover:text-white transition-colors">
+                <Link href="/mobile-bar" className="hover:text-white transition-colors">
                   Mobile Coffee Bar &amp; Bookings
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#story" className="hover:text-white transition-colors">
-                  Marv&apos;s Story
-                </a>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About Us &amp; Marv&apos;s Story
+                </Link>
               </li>
               <li>
-                <a href="#location" className="hover:text-white transition-colors">
-                  Location &amp; Hours
-                </a>
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Visit &amp; Contact
+                </Link>
               </li>
             </ul>
           </div>

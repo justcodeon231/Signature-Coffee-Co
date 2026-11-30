@@ -2,19 +2,22 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, CalendarDays } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
 
 const navLinks = [
-  { label: 'Menu', href: '#menu' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Mobile Bar', href: '#mobile-events' },
-  { label: 'Our Story', href: '#story' },
-  { label: 'Visit Us', href: '#location' },
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Mobile Bar', href: '/mobile-bar' },
+  { label: 'About Us', href: '/about' },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showAnnouncement, setShowAnnouncement] = useState<boolean>(siteConfig.holidayNotice.enabled);
@@ -62,12 +65,12 @@ export default function Navbar() {
         aria-label="Primary navigation"
         className={`transition-all duration-300 ${
           scrolled
-            ? 'bg-coffee-900/90 backdrop-blur-md shadow-lg shadow-black/15 py-3 border-b border-white/10'
-            : 'bg-gradient-to-b from-coffee-900/70 to-transparent py-4'
+            ? 'bg-coffee-900/92 backdrop-blur-md shadow-lg shadow-black/15 py-3 border-b border-white/10'
+            : 'bg-gradient-to-b from-coffee-900/75 to-transparent py-4'
         }`}
       >
         <div className="container mx-auto px-6 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-3 group">
             <div className="relative w-10 h-10 rounded-full overflow-hidden bg-white p-0.5 shadow-sm ring-1 ring-white/20 group-hover:scale-105 transition-transform">
               <Image
                 src="/images/logo.jpg"
@@ -85,24 +88,40 @@ export default function Navbar() {
                 Berea • Est. {siteConfig.established}
               </span>
             </div>
-          </a>
+          </Link>
 
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-accent-sand transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              className="px-5 py-2.5 bg-accent-sand text-coffee-900 rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-white transition-colors"
+          <div className="hidden md:flex items-center gap-7">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative py-1 text-xs font-semibold uppercase tracking-[0.2em] transition-colors ${
+                    isActive ? 'text-accent-sand' : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="navActiveUnderline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-accent-sand rounded-full"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+            <Link
+              href="/contact"
+              className={`px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition-colors ${
+                pathname === '/contact'
+                  ? 'bg-white text-coffee-900'
+                  : 'bg-accent-sand text-coffee-900 hover:bg-white'
+              }`}
             >
-              Get in Touch
-            </a>
+              Visit &amp; Contact
+            </Link>
           </div>
 
           <button
@@ -125,24 +144,29 @@ export default function Navbar() {
               transition={{ duration: 0.25 }}
               className="md:hidden bg-coffee-900/95 backdrop-blur-md border-t border-white/10 overflow-hidden"
             >
-              <div className="container mx-auto px-6 py-5 flex flex-col gap-4">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="text-sm font-semibold uppercase tracking-[0.2em] text-white/85 hover:text-accent-sand py-1 transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <a
-                  href="#contact"
+              <div className="container mx-auto px-6 py-5 flex flex-col gap-3">
+                {navLinks.map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`text-sm font-semibold uppercase tracking-[0.2em] py-1.5 transition-colors ${
+                        isActive ? 'text-accent-sand' : 'text-white/85 hover:text-accent-sand'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+                <Link
+                  href="/contact"
                   onClick={() => setMobileOpen(false)}
                   className="mt-2 py-3 bg-accent-sand text-coffee-900 rounded-xl text-center text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
                 >
-                  Get in Touch
-                </a>
+                  Visit &amp; Contact
+                </Link>
               </div>
             </motion.div>
           )}

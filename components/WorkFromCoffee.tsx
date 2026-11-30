@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { Wifi, Zap, Wind, Coffee, Sofa } from 'lucide-react';
 
@@ -44,12 +45,12 @@ export default function WorkFromCoffee() {
               ))}
             </div>
 
-            <a
-              href="#location"
+            <Link
+              href="/contact"
               className="text-accent-sand text-xs font-bold uppercase tracking-widest underline decoration-2 underline-offset-8 hover:text-white transition-colors"
             >
               Visit Us at 19 Pearce Street
-            </a>
+            </Link>
           </div>
 
           <div className="absolute inset-0 opacity-10 pointer-events-none">

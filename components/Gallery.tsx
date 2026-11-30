@@ -88,6 +88,36 @@ const galleryItems: GalleryItem[] = [
     url: '/images/mobile-menu-machine.jpg',
     caption: 'Fresh beans & Italian espresso power wherever we pop up',
   },
+  {
+    id: 13,
+    cat: 'Food',
+    url: '/images/story-sign-muffin.jpg',
+    caption: 'Freshly baked golden muffin served at our Berea wooden counter',
+  },
+  {
+    id: 14,
+    cat: 'Mobile Bar',
+    url: '/images/mobile-padel-setup.jpg',
+    caption: 'Ducale espresso machine & Pavelli grinder courtside at night',
+  },
+  {
+    id: 15,
+    cat: 'Coffee',
+    url: '/images/coffee-ripple-cup.jpg',
+    caption: 'Rosetta latte art poured fresh into a takeaway cup',
+  },
+  {
+    id: 16,
+    cat: 'Coffee',
+    url: '/images/coffee-mug-closeup.jpg',
+    caption: 'Signature Coffee Co Est. 2025 ceramic mug on our timber tray',
+  },
+  {
+    id: 17,
+    cat: 'Mobile Bar',
+    url: '/images/mobile-astoria-bar.jpg',
+    caption: 'Astoria espresso station ready to serve guests on location',
+  },
 ];
 
 export default function Gallery() {

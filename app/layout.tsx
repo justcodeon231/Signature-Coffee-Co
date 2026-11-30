@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import MotionProvider from '@/components/MotionProvider';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import StickyMobileBar from '@/components/StickyMobileBar';
 import { siteConfig } from '@/lib/site-config';
 import './globals.css';
 
@@ -114,7 +117,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+          <StickyMobileBar />
+        </MotionProvider>
       </body>
     </html>
   );

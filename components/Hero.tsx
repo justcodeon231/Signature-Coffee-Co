@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { siteConfig } from '@/lib/site-config';
 
@@ -108,12 +109,12 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.75 }}
           >
-            <a
-              href="#menu"
+            <Link
+              href="/menu"
               className="w-full sm:w-auto px-10 py-4 bg-accent-sand text-coffee-900 rounded font-bold uppercase text-xs tracking-widest hover:bg-white transition-all shadow-lg shadow-black/20"
             >
               View Menu
-            </a>
+            </Link>
             <a
               href={siteConfig.address.mapsUrl}
               target="_blank"
