@@ -28,9 +28,9 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-white scroll-mt-24">
+    <section id="contact" className="surface-stone py-24 scroll-mt-24 border-t border-coffee-700/10">
       <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto bg-coffee-900 rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white overflow-hidden relative shadow-2xl">
+        <div className="max-w-6xl mx-auto surface-espresso rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white overflow-hidden relative shadow-2xl border border-white/10">
           {/* Decorative Pattern */}
           <div className="absolute inset-0 opacity-5 pointer-events-none">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(255,255,255,1)_1px,transparent_0)] bg-[length:40px_40px]" />

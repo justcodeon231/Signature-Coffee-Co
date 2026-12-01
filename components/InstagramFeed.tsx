@@ -19,7 +19,7 @@ const socialPosts = [
 
 export default function InstagramFeed() {
   return (
-    <section id="social" className="py-24 bg-white scroll-mt-24">
+    <section id="social" className="surface-stone py-24 scroll-mt-24 border-t border-coffee-700/10">
       <div className="container mx-auto px-6">
         <div className="text-center mb-14">
           <div className="flex justify-center mb-6">

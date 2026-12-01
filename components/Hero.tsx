@@ -2,33 +2,26 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
+import { ArrowDownRight, Navigation, MapPin } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
 
 const heroSlides = [
   {
     src: '/images/coffee-double-latte.jpg',
+    label: 'Berea Café',
     alt: 'Two handcrafted lattes with latte art at Signature Coffee Co in Berea',
-    position: 'object-center',
   },
   {
     src: '/images/mobile-padel-bar.jpg',
+    label: 'Mobile Bar',
     alt: 'Signature Coffee Co mobile espresso bar serving freshly pulled coffee at a padel event',
-    position: 'object-center',
   },
   {
     src: '/images/food-cafe-spread.jpg',
+    label: 'Fresh Bakes',
     alt: 'Fresh muffins, gourmet pies, sausage rolls, and specialty coffee at Signature Coffee Co',
-    position: 'object-center',
   },
-];
-
-const badges = [
-  '☕ Coffee Textured to Perfection',
-  '🥐 Fresh Daily Bakes',
-  '🚐 Mobile Coffee Bar',
-  '📍 19 Pearce St, Berea',
 ];
 
 export default function Hero() {
@@ -42,16 +35,19 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center bg-coffee-900">
+    <section className="relative min-h-screen w-full overflow-hidden flex items-end pb-16 sm:pb-24 pt-40 bg-coffee-950">
       {/* Subtle Crossfading Ken Burns Background Slideshow */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="sync">
           <motion.div
             key={heroSlides[slideIndex].src}
-            initial={{ opacity: 0, scale: 1.07 }}
+            initial={{ opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ opacity: { duration: 1.2, ease: 'easeInOut' }, scale: { duration: 7, ease: 'easeOut' } }}
+            transition={{
+              opacity: { duration: 1.25, ease: 'easeInOut' },
+              scale: { duration: 7.5, ease: 'easeOut' },
+            }}
             className="absolute inset-0"
           >
             <Image
@@ -60,101 +56,115 @@ export default function Hero() {
               fill
               sizes="100vw"
               priority={slideIndex === 0}
-              className={`object-cover ${heroSlides[slideIndex].position} brightness-[0.45]`}
+              className="object-cover object-center brightness-[0.44]"
             />
           </motion.div>
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-b from-coffee-900/50 via-coffee-900/35 to-coffee-900/75 z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-coffee-950/90 via-coffee-950/30 to-coffee-950/60 z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-coffee-950/75 via-transparent to-transparent z-[1]" />
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 container mx-auto px-6 pt-28 pb-20 text-center text-white">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="max-w-4xl mx-auto"
-        >
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="text-accent-sand text-xs md:text-sm font-bold uppercase tracking-[0.35em] mb-5"
-          >
-            19 Pearce Street • Berea, East London
-          </motion.p>
-
-          <motion.h1
-            className="text-5xl sm:text-6xl md:text-8xl font-serif mb-6 leading-[0.98] font-light"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.75 }}
-          >
-            Signature Coffee Co: Neighbourhood Excellence
-          </motion.h1>
-
-          <motion.p
-            className="text-base sm:text-lg md:text-xl mb-10 text-white/85 max-w-2xl mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.75 }}
-          >
-            Coffee textured to perfection, freshly baked treats, warm Berea hospitality — plus a
-            mobile espresso bar that brings the café experience straight to your event.
-          </motion.p>
-
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.75 }}
-          >
-            <Link
-              href="/menu"
-              className="w-full sm:w-auto px-10 py-4 bg-accent-sand text-coffee-900 rounded font-bold uppercase text-xs tracking-widest hover:bg-white transition-all shadow-lg shadow-black/20"
+      {/* Architectural Editorial Content */}
+      <div className="relative z-10 container mx-auto px-6">
+        <div className="grid lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-8 text-white">
+            {/* Frosted Glass Location Pill */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full surface-glass-dark mb-7"
             >
-              View Menu
-            </Link>
-            <a
-              href={siteConfig.address.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-10 py-4 bg-white/5 backdrop-blur-sm border border-white/35 text-white rounded font-bold uppercase text-xs tracking-widest hover:bg-white/15 transition-all"
+              <span className="w-2 h-2 rounded-full bg-accent-sand animate-pulse" />
+              <MapPin className="w-3.5 h-3.5 text-accent-sand" />
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.25em] text-white/90">
+                19 Pearce St, Berea · Coffee Textured to Perfection
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="text-5xl sm:text-7xl lg:text-[5.5rem] font-serif font-light leading-[0.94] tracking-[-0.03em] mb-6"
             >
-              Get Directions
-            </a>
-          </motion.div>
-        </motion.div>
-      </div>
+              Crafted for Berea.{' '}
+              <span className="italic text-accent-sand">Built to Travel.</span>
+            </motion.h1>
 
-      {/* Floating Badges */}
-      <div className="absolute bottom-10 left-8 hidden lg:flex flex-col gap-2 z-20">
-        {badges.map((text, i) => (
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.24, duration: 0.7 }}
+              className="text-base sm:text-lg md:text-xl text-white/80 max-w-xl leading-relaxed mb-10"
+            >
+              Velvety specialty espresso, moist daily muffins, famous gourmet pies — and a mobile
+              Italian espresso bar ready for your next East London event.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.36, duration: 0.65 }}
+              className="flex flex-col sm:flex-row gap-3.5 items-stretch sm:items-center"
+            >
+              <a
+                href="#menu"
+                className="inline-flex items-center justify-center gap-2.5 px-9 py-4 bg-coffee-100 text-coffee-950 rounded-full font-bold uppercase text-[11px] tracking-[0.22em] hover:bg-white transition-all shadow-xl shadow-black/30"
+              >
+                Explore Menu <ArrowDownRight className="w-4 h-4" />
+              </a>
+              <a
+                href={siteConfig.address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full surface-glass-dark text-white font-bold uppercase text-[11px] tracking-[0.22em] hover:bg-white/15 transition-all"
+              >
+                <Navigation className="w-3.5 h-3.5 text-accent-sand" /> Get Directions
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Apple-Style Interactive Frosted Thumbnail Dock */}
           <motion.div
-            key={text}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.8 + i * 0.1, duration: 0.5 }}
-            className="bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider text-white"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.65 }}
+            className="lg:col-span-4 flex lg:justify-end"
           >
-            {text}
+            <div className="surface-glass-dark rounded-3xl p-2.5 flex items-center gap-2.5">
+              {heroSlides.map((slide, i) => {
+                const active = slideIndex === i;
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setSlideIndex(i)}
+                    aria-label={`View ${slide.label}`}
+                    className={`relative rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer text-left ${
+                      active
+                        ? 'w-24 sm:w-28 h-20 ring-2 ring-accent-sand shadow-lg'
+                        : 'w-16 sm:w-20 h-20 opacity-60 hover:opacity-90'
+                    }`}
+                  >
+                    <Image
+                      src={slide.src}
+                      alt={slide.label}
+                      fill
+                      sizes="112px"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent flex items-end p-2">
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-white leading-none">
+                        {slide.label}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </motion.div>
-        ))}
-      </div>
-
-      {/* Hero Slide Indicators */}
-      <div className="absolute bottom-10 right-8 z-20 flex items-center gap-2">
-        {heroSlides.map((slide, i) => (
-          <button
-            key={slide.src}
-            type="button"
-            onClick={() => setSlideIndex(i)}
-            aria-label={`Show hero image ${i + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-500 ${
-              slideIndex === i ? 'w-8 bg-accent-sand' : 'w-2 bg-white/40 hover:bg-white/70'
-            }`}
-          />
-        ))}
+        </div>
       </div>
     </section>
   );

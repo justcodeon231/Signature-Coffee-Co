@@ -6,7 +6,7 @@ import { siteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
 export default function Location() {
   return (
-    <section id="location" className="py-24 bg-white scroll-mt-24">
+    <section id="location" className="surface-linen py-24 scroll-mt-24">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-stretch">
           <motion.div

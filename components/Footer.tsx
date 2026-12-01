@@ -5,13 +5,13 @@ import { siteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
 export default function Footer() {
   return (
-    <footer className="bg-coffee-900 text-white pt-20 pb-32 md:pb-16">
+    <footer className="surface-espresso text-white pt-24 pb-32 md:pb-16 border-t border-white/10">
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand & Socials */}
           <div>
-            <Link href="/" className="flex items-center gap-3 mb-5 group">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-white p-0.5 shrink-0">
+            <Link href="/" className="flex items-center gap-3.5 mb-6 group">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-white p-0.5 shrink-0 ring-1 ring-white/20">
                 <Image
                   src="/images/logo.jpg"
                   alt={`${siteConfig.name} Logo`}
@@ -24,22 +24,22 @@ export default function Footer() {
                 <h3 className="text-2xl font-serif leading-none group-hover:text-accent-sand transition-colors">
                   {siteConfig.name}
                 </h3>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-accent-sand mt-1">
-                  Est. {siteConfig.established} • Berea
+                <p className="text-[10px] uppercase tracking-[0.28em] text-accent-sand mt-1">
+                  Est. {siteConfig.established} · Berea
                 </p>
               </div>
             </Link>
             <p className="text-white/55 text-sm mb-6 leading-relaxed">
-              {siteConfig.tagline}. Specialty coffee, fresh bakes, and mobile espresso catering
-              from our home at {siteConfig.address.street}, {siteConfig.address.suburb}.
+              {siteConfig.tagline}. Specialty espresso, fresh daily pies &amp; muffins, and mobile
+              coffee bar catering from {siteConfig.address.street}, {siteConfig.address.suburb}.
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-2.5">
               <a
                 href={siteConfig.socials.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Signature Coffee Co on Instagram"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent-sand hover:text-coffee-900 transition-all"
+                className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/12 flex items-center justify-center hover:bg-accent-sand hover:text-coffee-950 transition-all"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -48,7 +48,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Signature Coffee Co on Facebook"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent-sand hover:text-coffee-900 transition-all"
+                className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/12 flex items-center justify-center hover:bg-accent-sand hover:text-coffee-950 transition-all"
               >
                 <Facebook className="w-4 h-4" />
               </a>
@@ -57,22 +57,27 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Signature Coffee Co on WhatsApp"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all"
+                className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/12 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all"
               >
                 <MessageSquare className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Explore Pages */}
+          {/* Explore */}
           <div>
-            <h4 className="font-sans font-bold uppercase tracking-widest text-xs text-accent-sand mb-6">
+            <h4 className="font-sans font-bold uppercase tracking-[0.25em] text-[10px] text-accent-sand mb-6">
               Explore
             </h4>
             <ul className="space-y-3.5 text-white/65 text-sm">
               <li>
-                <Link href="/menu" className="hover:text-white transition-colors">
-                  Our Menu
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About Us &amp; Marv&apos;s Story
+                </Link>
+              </li>
+              <li>
+                <Link href="/#menu" className="hover:text-white transition-colors">
+                  Our Café Menu
                 </Link>
               </li>
               <li>
@@ -81,13 +86,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/mobile-bar" className="hover:text-white transition-colors">
-                  Mobile Coffee Bar &amp; Bookings
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About Us &amp; Marv&apos;s Story
+                <Link href="/#mobile-bar" className="hover:text-white transition-colors">
+                  Mobile Coffee Bar
                 </Link>
               </li>
               <li>
@@ -100,10 +100,10 @@ export default function Footer() {
 
           {/* Trading Hours */}
           <div>
-            <h4 className="font-sans font-bold uppercase tracking-widest text-xs text-accent-sand mb-6">
+            <h4 className="font-sans font-bold uppercase tracking-[0.25em] text-[10px] text-accent-sand mb-6">
               Trading Hours
             </h4>
-            <ul className="space-y-3 text-white/65 text-sm">
+            <ul className="space-y-3 text-white/65 text-sm tabular-nums">
               {siteConfig.hours.map((row) => (
                 <li key={row.days} className="flex justify-between gap-4">
                   <span>{row.shortDays}</span>
@@ -114,16 +114,16 @@ export default function Footer() {
               ))}
             </ul>
             {siteConfig.holidayNotice.enabled && (
-              <p className="mt-5 text-xs text-accent-sand/90 bg-white/5 border border-accent-sand/25 rounded-xl p-3 leading-relaxed">
-                <strong>Holiday Closure:</strong> Closed {siteConfig.holidayNotice.dates}. Reopening
-                5 January.
-              </p>
+              <div className="mt-5 text-xs text-accent-sand/95 surface-glass-dark rounded-2xl p-3.5 leading-relaxed">
+                <strong className="text-white">Holiday Closure:</strong> Closed{' '}
+                {siteConfig.holidayNotice.dates}. Reopening 5 January.
+              </div>
             )}
           </div>
 
           {/* Community & Address */}
           <div>
-            <h4 className="font-sans font-bold uppercase tracking-widest text-xs text-accent-sand mb-6">
+            <h4 className="font-sans font-bold uppercase tracking-[0.25em] text-[10px] text-accent-sand mb-6">
               Join Our Community
             </h4>
             <p className="text-white/55 text-sm mb-5 leading-relaxed">
@@ -136,7 +136,7 @@ export default function Footer() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 bg-coffee-100 text-coffee-900 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-white transition-all flex items-center justify-center gap-2 mb-5"
+              className="w-full py-3.5 bg-coffee-100 text-coffee-950 rounded-full font-bold text-[11px] uppercase tracking-[0.2em] hover:bg-white transition-all flex items-center justify-center gap-2 mb-5 shadow-lg shadow-black/25"
             >
               <MessageSquare className="w-4 h-4" />
               Join WhatsApp Community
@@ -145,7 +145,7 @@ export default function Footer() {
               href={siteConfig.address.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-start gap-2 text-xs text-white/50 hover:text-white/80 transition-colors"
+              className="inline-flex items-start gap-2 text-xs text-white/50 hover:text-white/85 transition-colors"
             >
               <MapPin className="w-4 h-4 text-accent-sand shrink-0 mt-0.5" />
               <span>{siteConfig.address.full}</span>
@@ -157,8 +157,8 @@ export default function Footer() {
           <p className="text-white/40 text-xs">
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="text-white/35 text-[11px] tracking-wider">
-            {siteConfig.address.street} • {siteConfig.address.suburb}, {siteConfig.address.city}
+          <p className="text-white/35 text-[11px] tracking-widest uppercase">
+            {siteConfig.address.street} · {siteConfig.address.suburb}, {siteConfig.address.city}
           </p>
         </div>
       </div>

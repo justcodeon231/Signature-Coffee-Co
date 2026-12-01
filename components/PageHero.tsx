@@ -19,7 +19,7 @@ export default function PageHero({
   imageAlt,
 }: PageHeroProps) {
   return (
-    <section className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-coffee-900 text-white">
+    <section className="relative pt-44 pb-24 md:pt-52 md:pb-32 overflow-hidden bg-coffee-950 text-white">
       <div className="absolute inset-0 z-0">
         <Image
           src={image}
@@ -27,33 +27,37 @@ export default function PageHero({
           fill
           priority
           sizes="100vw"
-          className="object-cover brightness-[0.38]"
+          className="object-cover brightness-[0.36] scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-coffee-900/60 via-coffee-900/35 to-coffee-900/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-coffee-950/70 via-coffee-950/35 to-coffee-950/90" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-6 text-center max-w-3xl">
-        <motion.p
+      <div className="relative z-10 container mx-auto px-6 text-center max-w-4xl">
+        <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="text-accent-sand text-xs font-bold uppercase tracking-[0.35em] mb-4"
+          className="inline-flex items-center px-4 py-1.5 rounded-full surface-glass-dark mb-6"
         >
-          {eyebrow}
-        </motion.p>
+          <span className="text-accent-sand text-[10px] font-bold uppercase tracking-[0.3em]">
+            {eyebrow}
+          </span>
+        </motion.div>
+
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08 }}
-          className="text-4xl sm:text-5xl md:text-7xl font-serif font-light leading-tight mb-5"
+          transition={{ duration: 0.6, delay: 0.08 }}
+          className="text-5xl sm:text-6xl md:text-7xl font-serif font-light leading-[0.98] tracking-[-0.03em] mb-6"
         >
           {title}
         </motion.h1>
+
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.16 }}
-          className="text-white/80 text-base md:text-lg leading-relaxed"
+          transition={{ duration: 0.6, delay: 0.16 }}
+          className="text-white/78 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
         >
           {subtitle}
         </motion.p>

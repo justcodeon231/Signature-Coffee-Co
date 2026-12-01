@@ -14,14 +14,14 @@ const amenities = [
 
 export default function WorkFromCoffee() {
   return (
-    <section className="py-20 bg-white">
+    <section className="surface-linen py-24">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
-          className="bg-coffee-700 rounded-2xl p-10 md:p-16 overflow-hidden relative text-center flex flex-col items-center shadow-xl shadow-coffee-900/10"
+          className="surface-espresso rounded-[2.5rem] p-10 md:p-16 overflow-hidden relative text-center flex flex-col items-center shadow-2xl border border-white/10"
         >
           <div className="relative z-10 max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-serif mb-4 text-white leading-tight">

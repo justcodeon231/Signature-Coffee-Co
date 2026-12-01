@@ -7,3 +7,4 @@ coverage/
 .env*
 !.env.example
 Signature Coffee/
+WhatsApp Image*.jpeg

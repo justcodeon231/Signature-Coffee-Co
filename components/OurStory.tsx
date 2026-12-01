@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/site-config';
 
 export default function OurStory() {
   return (
-    <section id="story" className="py-24 bg-white overflow-hidden scroll-mt-24">
+    <section id="story" className="surface-linen py-28 overflow-hidden scroll-mt-24">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
           {/* Story Visuals */}

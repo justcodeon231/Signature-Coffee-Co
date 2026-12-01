@@ -154,18 +154,21 @@ export default function Gallery() {
   }, [lightboxIndex, closeLightbox, showPrev, showNext]);
 
   return (
-    <section id="gallery" className="py-24 bg-white scroll-mt-24">
+    <section id="gallery" className="surface-linen py-24 scroll-mt-24">
       <div className="container mx-auto px-6">
         <div className="text-center mb-14">
-          <h2 className="text-4xl md:text-5xl font-serif mb-4 text-coffee-900">
+          <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
+            Curated Collection · 17 Real Moments
+          </p>
+          <h2 className="text-4xl md:text-5xl font-serif mb-4 text-coffee-950">
             Our Visual Story
           </h2>
-          <p className="text-coffee-900/60 mb-8 max-w-lg mx-auto">
+          <p className="text-coffee-800/65 mb-8 max-w-lg mx-auto">
             Real moments from our Berea café deck, freshly poured cups, and mobile espresso setups
             across East London.
           </p>
 
-          <div className="inline-flex flex-wrap justify-center gap-2 bg-coffee-50 p-1.5 rounded-full border border-border-beige">
+          <div className="inline-flex flex-wrap justify-center gap-1.5 surface-glass p-1.5 rounded-full">
             {categories.map((cat) => {
               const isActive = filter === cat;
               return (

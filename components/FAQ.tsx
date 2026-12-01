@@ -35,13 +35,16 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 bg-coffee-50 scroll-mt-24">
+    <section id="faq" className="surface-linen py-24 scroll-mt-24 border-t border-coffee-700/10">
       <div className="container mx-auto px-6 max-w-3xl">
         <div className="text-center mb-14">
-          <h2 className="text-4xl md:text-5xl font-serif mb-4 text-coffee-900">
+          <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
+            Quick Answers
+          </p>
+          <h2 className="text-4xl md:text-5xl font-serif mb-4 text-coffee-950">
             Common Questions
           </h2>
-          <p className="text-coffee-900/60">
+          <p className="text-coffee-800/65">
             Everything you need to know before visiting us or booking our mobile coffee bar.
           </p>
         </div>
@@ -52,7 +55,7 @@ export default function FAQ() {
             return (
               <div
                 key={faq.q}
-                className="bg-white rounded-2xl overflow-hidden border border-border-beige"
+                className="surface-glass rounded-2xl overflow-hidden"
               >
                 <button
                   type="button"

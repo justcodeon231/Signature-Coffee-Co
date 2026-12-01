@@ -1,38 +1,34 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Star, Coffee, Croissant, Wifi, Users, ShoppingBag, CreditCard, Truck } from 'lucide-react';
+import { Star, Coffee, Croissant, Truck, Wifi } from 'lucide-react';
 
-const trustItems = [
-  { icon: Star, text: 'Local Favourite', sub: '★★★★★' },
-  { icon: Coffee, text: 'Textured Right', sub: 'Specialty espresso' },
-  { icon: Croissant, text: 'Fresh Daily', sub: 'Muffins & pies' },
-  { icon: Truck, text: 'Mobile Bar', sub: 'We come to you' },
-  { icon: Wifi, text: 'Free Fibre WiFi', sub: 'Work friendly' },
-  { icon: Users, text: 'Timber Deck', sub: 'Warm Berea seating' },
-  { icon: ShoppingBag, text: 'Takeaways', sub: 'Quick service' },
-  { icon: CreditCard, text: 'Card Payments', sub: 'Seamless checkout' },
+const craftSignals = [
+  { icon: Star, label: '5-Star Berea Favourite' },
+  { icon: Coffee, label: 'Coffee Textured to Perfection' },
+  { icon: Croissant, label: 'Famous Pies & Moist Muffins' },
+  { icon: Truck, label: 'Mobile Event Espresso Bar' },
+  { icon: Wifi, label: 'Timber Deck & Fibre WiFi' },
 ];
 
 export default function TrustBar() {
   return (
-    <section className="bg-coffee-50 py-8 overflow-hidden border-b border-border-beige">
+    <section className="surface-stone py-5 border-y border-coffee-700/12">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-6 md:gap-8 items-center">
-          {trustItems.map((item, i) => (
+        <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-3">
+          {craftSignals.map((item, i) => (
             <motion.div
-              key={item.text}
-              initial={{ opacity: 0, y: 10 }}
+              key={item.label}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: i * 0.04, duration: 0.4 }}
-              className="flex flex-col items-center text-center group"
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ delay: i * 0.05, duration: 0.35 }}
+              className="flex items-center gap-2.5 text-coffee-800"
             >
-              <item.icon className="w-5 h-5 text-accent-sand mb-2 group-hover:scale-110 transition-transform" />
-              <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-widest">
-                {item.text}
-              </p>
-              <p className="text-coffee-600 text-[9px] uppercase font-medium">{item.sub}</p>
+              <item.icon className="w-4 h-4 text-coffee-700 shrink-0" />
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em]">
+                {item.label}
+              </span>
             </motion.div>
           ))}
         </div>

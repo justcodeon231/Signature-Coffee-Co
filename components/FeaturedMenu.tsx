@@ -1,11 +1,30 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageSquare } from 'lucide-react';
 import { menuData, buildWhatsAppUrl, type MenuCategory } from '@/lib/site-config';
 
 const categories = Object.keys(menuData) as MenuCategory[];
+
+const categoryShowcase: Record<MenuCategory, { image: string; alt: string; note: string }> = {
+  Coffee: {
+    image: '/images/coffee-double-latte.jpg',
+    alt: 'Handcrafted Signature Coffee Co glass lattes with velvety latte art',
+    note: 'Pulled fresh from our house roast & textured to silky micro-foam.',
+  },
+  Drinks: {
+    image: '/images/coffee-iced-latte.jpg',
+    alt: 'Chilled iced latte in Berea sunshine',
+    note: 'Rich hot chocolates, spiced chai, iced matcha & chilled Berea favourites.',
+  },
+  Food: {
+    image: '/images/food-cafe-spread.jpg',
+    alt: 'Freshly baked muffins, gourmet pies, sausage rolls, and specialty coffee',
+    note: 'Famous flaky gourmet pies, moist daily muffins & hearty café burgers.',
+  },
+};
 
 export default function FeaturedMenu() {
   const [activeTab, setActiveTab] = useState<MenuCategory>('Coffee');
@@ -19,19 +38,21 @@ export default function FeaturedMenu() {
   };
 
   return (
-    <section id="menu" className="py-24 bg-coffee-50 scroll-mt-24">
+    <section id="menu" className="surface-linen py-28 scroll-mt-24">
       <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8 border-b border-border-beige pb-10">
-          <div className="max-w-xl">
-            <h2 className="text-4xl md:text-6xl font-serif mb-4 leading-tight text-coffee-900">
-              Our Curated Menu
-            </h2>
-            <p className="text-coffee-600 text-[10px] uppercase font-bold tracking-[0.3em]">
-              Coffee textured to perfection • Crafted daily in Berea
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-8">
+          <div className="max-w-2xl">
+            <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
+              The Menu Atelier · 19 Pearce Street
             </p>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-coffee-950 leading-[0.98]">
+              Crafted Daily, Priced Fairly
+            </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-border-beige">
+          {/* Apple-Style Segmented Glass Control */}
+          <div className="inline-flex items-center gap-1 p-1.5 rounded-full surface-glass">
             {categories.map((tab) => {
               const isActive = activeTab === tab;
               return (
@@ -39,15 +60,15 @@ export default function FeaturedMenu() {
                   key={tab}
                   type="button"
                   onClick={() => handleTabChange(tab)}
-                  className={`relative px-7 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-colors duration-200 ${
-                    isActive ? 'text-white' : 'text-coffee-600 hover:text-coffee-900'
+                  className={`relative px-7 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-200 cursor-pointer ${
+                    isActive ? 'text-coffee-50' : 'text-coffee-700 hover:text-coffee-950'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="activeMenuTab"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 bg-coffee-700 rounded-full shadow-md shadow-coffee-700/20"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 bg-coffee-900 rounded-full shadow-md"
                     />
                   )}
                   <span className="relative z-10">{tab}</span>
@@ -57,50 +78,97 @@ export default function FeaturedMenu() {
           </div>
         </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, x: direction * 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: direction * -24 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8"
-          >
-            {menuData[activeTab].map((item, i) => (
-              <motion.div
-                key={item.name}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.035, duration: 0.3 }}
-                className="group flex flex-col pb-4 border-b border-dotted border-border-beige"
-              >
-                <div className="flex justify-between items-end mb-2">
-                  <h3 className="text-lg font-bold text-coffee-800 tracking-tight group-hover:text-coffee-700 transition-colors">
-                    {item.name}
-                  </h3>
-                  <div className="flex-1 mx-4 mb-1.5 border-b border-dotted border-coffee-200 group-hover:border-accent-sand transition-colors" />
-                  <span className="font-serif italic text-coffee-700 font-semibold text-base">
-                    {item.price}
-                  </span>
-                </div>
-                <p className="text-coffee-600 text-xs leading-relaxed max-w-md">{item.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        {/* Split Architectural Atelier: Dynamic Visual Stage + Precision Ledger */}
+        <div className="grid lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+          {/* Left Sticky Dynamic Photo Showcase */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="relative aspect-[4/5] rounded-[2.25rem] overflow-hidden shadow-2xl shadow-coffee-950/15 border border-coffee-700/12 bg-coffee-900">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={categoryShowcase[activeTab].image}
+                    alt={categoryShowcase[activeTab].alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-coffee-950/85 via-transparent to-transparent" />
+                </motion.div>
+              </AnimatePresence>
 
-        <div className="text-center mt-16">
-          <a
-            href={buildWhatsAppUrl(
-              "Hi Signature Coffee Co! I'd love to check today's fresh bakes and menu specials."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-10 py-4 bg-coffee-700 text-white rounded font-bold uppercase text-xs tracking-[0.2em] hover:bg-coffee-900 transition-all shadow-xl shadow-coffee-900/10"
-          >
-            <MessageSquare className="w-4 h-4 text-accent-sand" />
-            Ask About Today&apos;s Specials
-          </a>
+              <div className="absolute bottom-5 left-5 right-5 surface-glass-dark rounded-2xl p-5 text-white">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.28em] text-accent-sand mb-1.5">
+                  {activeTab} Selection
+                </span>
+                <p className="text-sm text-white/85 leading-relaxed">
+                  {categoryShowcase[activeTab].note}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Menu Ledger */}
+          <div className="lg:col-span-7">
+            <div className="surface-glass rounded-[2.25rem] p-7 sm:p-10">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, x: direction * 22 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: direction * -22 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="divide-y divide-coffee-700/10"
+                >
+                  {menuData[activeTab].map((item, i) => (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.03, duration: 0.28 }}
+                      className="group py-4 first:pt-1 last:pb-1 transition-colors"
+                    >
+                      <div className="flex items-baseline justify-between gap-4 mb-1">
+                        <h3 className="text-lg sm:text-xl font-serif text-coffee-950 group-hover:text-coffee-700 transition-colors">
+                          {item.name}
+                        </h3>
+                        <div className="flex-1 border-b border-dotted border-coffee-700/20 group-hover:border-accent-sand transition-colors" />
+                        <span className="font-sans text-sm sm:text-base font-bold text-coffee-800 tabular-nums shrink-0">
+                          {item.price}
+                        </span>
+                      </div>
+                      <p className="text-coffee-600 text-xs sm:text-sm leading-relaxed max-w-lg">
+                        {item.desc}
+                      </p>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="mt-8 pt-6 border-t border-coffee-700/12 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-xs text-coffee-600">
+                  Fresh muffins, gourmet pies &amp; daily specials baked every morning.
+                </p>
+                <a
+                  href={buildWhatsAppUrl(
+                    "Hi Signature Coffee Co! I'd love to check today's fresh bakes and menu specials."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-coffee-900 text-coffee-50 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-coffee-700 transition-colors shrink-0"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-accent-sand" />
+                  Today&apos;s Specials
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -48,16 +48,16 @@ export default function AboutPage() {
       <OurStory />
 
       {/* Three Pillars */}
-      <section className="py-24 bg-coffee-50 border-y border-border-beige">
+      <section className="surface-stone py-24 border-y border-coffee-700/10">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-accent-sand text-[11px] font-bold uppercase tracking-[0.3em] mb-3">
+            <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
               What Defines Us
             </p>
-            <h2 className="text-4xl md:text-5xl font-serif text-coffee-900 mb-4">
+            <h2 className="text-4xl md:text-5xl font-serif text-coffee-950 mb-4">
               Craft, Community &amp; Mobility
             </h2>
-            <p className="text-coffee-900/65">
+            <p className="text-coffee-800/70">
               Every detail at 19 Pearce Street — and on the road — comes back to three simple
               promises.
             </p>
@@ -67,7 +67,7 @@ export default function AboutPage() {
             {pillars.map((pillar) => (
               <div
                 key={pillar.title}
-                className="bg-white rounded-3xl overflow-hidden border border-border-beige shadow-sm flex flex-col group"
+                className="surface-glass rounded-[2rem] overflow-hidden flex flex-col group"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
@@ -79,8 +79,8 @@ export default function AboutPage() {
                   />
                 </div>
                 <div className="p-8 flex flex-col flex-1">
-                  <h3 className="text-2xl font-serif text-coffee-900 mb-3">{pillar.title}</h3>
-                  <p className="text-coffee-900/70 text-sm leading-relaxed">{pillar.desc}</p>
+                  <h3 className="text-2xl font-serif text-coffee-950 mb-3">{pillar.title}</h3>
+                  <p className="text-coffee-800/75 text-sm leading-relaxed">{pillar.desc}</p>
                 </div>
               </div>
             ))}
@@ -88,14 +88,14 @@ export default function AboutPage() {
 
           <div className="mt-14 text-center flex flex-wrap justify-center gap-4">
             <Link
-              href="/mobile-bar"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-coffee-900 text-white rounded-full text-xs font-bold uppercase tracking-widest hover:bg-coffee-700 transition-colors"
+              href="/#mobile-bar"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-coffee-900 text-coffee-50 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-coffee-700 transition-colors shadow-lg"
             >
               Book Our Mobile Coffee Bar <ArrowRight className="w-4 h-4 text-accent-sand" />
             </Link>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-coffee-900 border border-border-beige rounded-full text-xs font-bold uppercase tracking-widest hover:border-coffee-900 transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-4 surface-glass text-coffee-950 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-coffee-900 hover:text-coffee-50 transition-colors"
             >
               Explore Our Gallery
             </Link>
