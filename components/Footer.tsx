@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Instagram, Facebook, MessageSquare, MapPin } from 'lucide-react';
+import { Instagram, Facebook, MessageSquare, MapPin, ArrowUpRight, Sparkles } from 'lucide-react';
 import { siteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
 export default function Footer() {
@@ -172,13 +172,33 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 items-center">
-          <p className="text-white/40 text-xs">
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-          </p>
-          <p className="text-white/35 text-[11px] tracking-widest uppercase">
-            {siteConfig.address.street} · {siteConfig.address.suburb}, {siteConfig.address.city}
-          </p>
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6 items-center">
+          <div className="text-center md:text-left">
+            <p className="text-white/45 text-xs">
+              © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+            </p>
+            <p className="text-white/30 text-[10px] tracking-[0.22em] uppercase mt-1">
+              {siteConfig.address.street} · {siteConfig.address.suburb}, {siteConfig.address.city}
+            </p>
+          </div>
+
+          <a
+            href="https://localaisystems.co.za"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full surface-glass-dark border border-accent-sand/35 hover:border-accent-sand transition-all duration-300 shadow-lg shadow-black/30 hover:shadow-accent-sand/15"
+          >
+            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-accent-sand/15 text-accent-sand group-hover:bg-accent-sand group-hover:text-coffee-950 transition-colors">
+              <Sparkles className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-white/60">
+              Built by{' '}
+              <span className="font-bold text-white group-hover:text-accent-sand transition-colors">
+                LocalAI Systems
+              </span>
+            </span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-accent-sand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
         </div>
       </div>
     </footer>
