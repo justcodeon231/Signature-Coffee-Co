@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowDownRight, Navigation, MapPin } from 'lucide-react';
+import { ArrowDownRight, Navigation, MapPin, ShoppingBag } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
 
 const heroSlides = [
@@ -106,19 +106,27 @@ export default function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.36, duration: 0.65 }}
-              className="flex flex-col sm:flex-row gap-3.5 items-stretch sm:items-center"
+              className="flex flex-col sm:flex-row flex-wrap gap-3.5 items-stretch sm:items-center"
             >
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center gap-2.5 px-9 py-4 bg-coffee-100 text-coffee-950 rounded-full font-bold uppercase text-[11px] tracking-[0.22em] hover:bg-white transition-all shadow-xl shadow-black/30"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-coffee-100 text-coffee-950 rounded-full font-bold uppercase text-[11px] tracking-[0.22em] hover:bg-white transition-all shadow-xl shadow-black/30"
               >
                 Explore Menu <ArrowDownRight className="w-4 h-4" />
+              </a>
+              <a
+                href={siteConfig.delivery.uberEatsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#06C167] text-coffee-950 rounded-full font-bold uppercase text-[11px] tracking-[0.22em] hover:bg-[#05a858] transition-all shadow-xl shadow-black/30"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" /> Order on Uber Eats
               </a>
               <a
                 href={siteConfig.address.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full surface-glass-dark text-white font-bold uppercase text-[11px] tracking-[0.22em] hover:bg-white/15 transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full surface-glass-dark text-white font-bold uppercase text-[11px] tracking-[0.22em] hover:bg-white/15 transition-all"
               >
                 <Navigation className="w-3.5 h-3.5 text-accent-sand" /> Get Directions
               </a>

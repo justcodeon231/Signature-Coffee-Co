@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageSquare } from 'lucide-react';
-import { menuData, buildWhatsAppUrl, type MenuCategory } from '@/lib/site-config';
+import { Download, ShoppingBag, Flame, Star } from 'lucide-react';
+import { siteConfig, menuData, type MenuCategory } from '@/lib/site-config';
 
 const categories = Object.keys(menuData) as MenuCategory[];
 
@@ -14,15 +14,25 @@ const categoryShowcase: Record<MenuCategory, { image: string; alt: string; note:
     alt: 'Handcrafted Signature Coffee Co glass lattes with velvety latte art',
     note: 'Pulled fresh from our house roast & textured to silky micro-foam.',
   },
-  Drinks: {
+  Iced: {
     image: '/images/coffee-iced-latte.jpg',
     alt: 'Chilled iced latte in Berea sunshine',
-    note: 'Rich hot chocolates, spiced chai, iced matcha & chilled Berea favourites.',
+    note: 'Iced coffees, iced lattes, chilled chocolates & creamy milkshakes.',
   },
-  Food: {
+  Pies: {
     image: '/images/food-cafe-spread.jpg',
-    alt: 'Freshly baked muffins, gourmet pies, sausage rolls, and specialty coffee',
-    note: 'Famous flaky gourmet pies, moist daily muffins & hearty café burgers.',
+    alt: 'Famous savoury pies, sausage rolls, muffins, and specialty coffee',
+    note: 'Known across Berea for our flaky, hearty gourmet pies & classic sausage rolls.',
+  },
+  'Non-Coffee & Tea': {
+    image: '/images/food-spread-matcha.jpg',
+    alt: 'Hot chocolate, spiced chai, and freshly brewed teas at Signature Coffee Co',
+    note: 'Velvety white & dark hot chocolates, spiced chai, and freshly brewed teas.',
+  },
+  Desserts: {
+    image: '/images/story-sign-muffin.jpg',
+    alt: 'Freshly baked golden muffin at the Signature Coffee Co wooden counter',
+    note: 'Moist, tender daily muffins & rich chocolate brownies baked fresh.',
   },
 };
 
@@ -41,18 +51,18 @@ export default function FeaturedMenu() {
     <section id="menu" className="surface-linen py-28 scroll-mt-24">
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-8">
+        <div className="flex flex-col xl:flex-row justify-between items-start xl:items-end mb-14 gap-8">
           <div className="max-w-2xl">
             <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
-              The Menu Atelier · 19 Pearce Street
+              The Menu Atelier · 19 Pearce Street · Available on Uber Eats
             </p>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-coffee-950 leading-[0.98]">
-              Crafted Daily, Priced Fairly
+              Crafted Daily, Delivered Fresh
             </h2>
           </div>
 
           {/* Apple-Style Segmented Glass Control */}
-          <div className="inline-flex items-center gap-1 p-1.5 rounded-full surface-glass">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-3xl sm:rounded-full surface-glass">
             {categories.map((tab) => {
               const isActive = activeTab === tab;
               return (
@@ -60,7 +70,7 @@ export default function FeaturedMenu() {
                   key={tab}
                   type="button"
                   onClick={() => handleTabChange(tab)}
-                  className={`relative px-7 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-200 cursor-pointer ${
+                  className={`relative px-4 sm:px-5 py-2.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] transition-colors duration-200 cursor-pointer ${
                     isActive ? 'text-coffee-50' : 'text-coffee-700 hover:text-coffee-950'
                   }`}
                 >
@@ -134,11 +144,25 @@ export default function FeaturedMenu() {
                       transition={{ delay: i * 0.03, duration: 0.28 }}
                       className="group py-4 first:pt-1 last:pb-1 transition-colors"
                     >
-                      <div className="flex items-baseline justify-between gap-4 mb-1">
-                        <h3 className="text-lg sm:text-xl font-serif text-coffee-950 group-hover:text-coffee-700 transition-colors">
-                          {item.name}
-                        </h3>
-                        <div className="flex-1 border-b border-dotted border-coffee-700/20 group-hover:border-accent-sand transition-colors" />
+                      <div className="flex items-baseline justify-between gap-3 mb-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-lg sm:text-xl font-serif text-coffee-950 group-hover:text-coffee-700 transition-colors">
+                            {item.name}
+                          </h3>
+                          {item.tag === 'Popular' && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-sand/25 text-coffee-900 text-[9px] font-bold uppercase tracking-widest">
+                              <Star className="w-2.5 h-2.5 fill-accent-sand text-accent-sand" />
+                              Popular
+                            </span>
+                          )}
+                          {item.tag === 'Spicy' && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-600/15 text-orange-800 text-[9px] font-bold uppercase tracking-widest">
+                              <Flame className="w-2.5 h-2.5 text-orange-600" />
+                              Spicy
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex-1 border-b border-dotted border-coffee-700/20 group-hover:border-accent-sand transition-colors min-w-[24px]" />
                         <span className="font-sans text-sm sm:text-base font-bold text-coffee-800 tabular-nums shrink-0">
                           {item.price}
                         </span>
@@ -151,20 +175,25 @@ export default function FeaturedMenu() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="mt-8 pt-6 border-t border-coffee-700/12 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p className="text-xs text-coffee-600">
-                  Fresh muffins, gourmet pies &amp; daily specials baked every morning.
-                </p>
+              {/* Action Bar: Order on Uber Eats + Download Branded PDF */}
+              <div className="mt-8 pt-6 border-t border-coffee-700/12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5">
                 <a
-                  href={buildWhatsAppUrl(
-                    "Hi Signature Coffee Co! I'd love to check today's fresh bakes and menu specials."
-                  )}
+                  href={siteConfig.delivery.uberEatsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-coffee-900 text-coffee-50 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-coffee-700 transition-colors shrink-0"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#06C167] text-coffee-950 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-[#05a858] transition-colors shadow-md"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-accent-sand" />
-                  Today&apos;s Specials
+                  <ShoppingBag className="w-4 h-4" />
+                  Order on Uber Eats
+                </a>
+
+                <a
+                  href={siteConfig.delivery.menuPdfPath}
+                  download="Signature-Coffee-Co-Menu.pdf"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-coffee-900 text-coffee-50 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-coffee-700 transition-colors shadow-md"
+                >
+                  <Download className="w-4 h-4 text-accent-sand" />
+                  Download Menu PDF
                 </a>
               </div>
             </div>

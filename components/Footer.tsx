@@ -91,6 +91,25 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <a
+                  href={siteConfig.delivery.uberEatsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#06C167] transition-colors"
+                >
+                  Order on Uber Eats
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.delivery.menuPdfPath}
+                  download="Signature-Coffee-Co-Menu.pdf"
+                  className="hover:text-accent-sand transition-colors"
+                >
+                  Download Menu PDF
+                </a>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Visit &amp; Contact
                 </Link>

@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { MapPin, Phone, MessageSquare, Clock, Navigation, CalendarDays } from 'lucide-react';
+import { MapPin, Phone, MessageSquare, Clock, Navigation, CalendarDays, ShoppingBag } from 'lucide-react';
 import { siteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
 export default function Location() {
@@ -112,6 +112,14 @@ export default function Location() {
                       className="px-6 py-2.5 bg-[#25D366] text-white rounded-full text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
                     >
                       <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
+                    </a>
+                    <a
+                      href={siteConfig.delivery.uberEatsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-2.5 bg-[#06C167] text-coffee-950 rounded-full text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 hover:bg-[#05a858] transition-colors"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5" /> Uber Eats
                     </a>
                   </div>
                 </div>

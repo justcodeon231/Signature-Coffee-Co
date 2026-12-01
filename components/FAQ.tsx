@@ -6,6 +6,10 @@ import { Plus, Minus } from 'lucide-react';
 
 const faqs = [
   {
+    q: 'Can I order Signature Coffee Co for delivery?',
+    a: 'Yes! You can order our coffees, iced drinks, famous gourmet pies, muffins, and brownies for delivery across East London directly on Uber Eats.',
+  },
+  {
     q: 'Do you bring your mobile coffee bar to events?',
     a: 'Yes! We are mobile and love travelling to your venue — from padel and sports tournaments to corporate mornings, weddings, markets, and private celebrations around East London. Use our booking form above to request a quote via WhatsApp.',
   },
