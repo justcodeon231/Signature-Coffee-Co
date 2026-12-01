@@ -34,7 +34,10 @@ export default function Location() {
                     Address
                   </h3>
                   <p className="text-coffee-900 font-medium">{siteConfig.address.full}</p>
-                  <p className="text-xs text-coffee-900/50 mt-1">{siteConfig.address.landmarks}</p>
+                  <p className="text-xs text-coffee-900/55 mt-1 leading-relaxed">
+                    Conveniently located in central Berea, East London — minutes from Vincent,
+                    Stirling, Selborne &amp; Nahoon with easy street parking right outside.
+                  </p>
                 </div>
               </div>
 

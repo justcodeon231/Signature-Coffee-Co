@@ -54,11 +54,16 @@ export default function FeaturedMenu() {
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-end mb-14 gap-8">
           <div className="max-w-2xl">
             <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
-              The Menu Atelier · 19 Pearce Street · Available on Uber Eats
+              The Menu Atelier · 19 Pearce Street, Berea · Uber Eats East London
             </p>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-coffee-950 leading-[0.98]">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-coffee-950 leading-[0.98] mb-3">
               Crafted Daily, Delivered Fresh
             </h2>
+            <p className="text-coffee-700/80 text-sm sm:text-base leading-relaxed">
+              Stopping in from Berea, Vincent, or Stirling—or ordering coffee and gourmet pies on
+              Uber Eats in East London? Every cup is textured to perfection and every pie is baked
+              golden.
+            </p>
           </div>
 
           {/* Apple-Style Segmented Glass Control */}

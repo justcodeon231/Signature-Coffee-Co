@@ -5,9 +5,12 @@ import Contact from '@/components/Contact';
 import FAQ from '@/components/FAQ';
 
 export const metadata: Metadata = {
-  title: 'Visit & Contact',
+  title: 'Visit 19 Pearce Street, Berea — Hours, Map & Contact',
+  alternates: {
+    canonical: '/contact',
+  },
   description:
-    'Visit Signature Coffee Co at 19 Pearce Street, Berea, East London. Check our trading hours, festive closure dates (20 Dec – 4 Jan), or message us on WhatsApp.',
+    'Visit Signature Coffee Co at 19 Pearce Street, Berea, East London (near Vincent, Stirling & Selborne). View trading hours, festive closure dates (20 Dec – 4 Jan), Uber Eats delivery, or WhatsApp us.',
 };
 
 export default function ContactPage() {

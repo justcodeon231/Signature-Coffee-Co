@@ -4,9 +4,12 @@ import Gallery from '@/components/Gallery';
 import InstagramFeed from '@/components/InstagramFeed';
 
 export const metadata: Metadata = {
-  title: 'Gallery',
+  title: 'Coffee Shop & Mobile Bar Photo Gallery',
+  alternates: {
+    canonical: '/gallery',
+  },
   description:
-    'Explore real photography from Signature Coffee Co in Berea, East London — latte art, fresh bakes, our wooden deck, and mobile coffee bar setups.',
+    'See inside Signature Coffee Co in Berea, East London — real photos of our latte art, gourmet pies, moist muffins, Pearce Street timber deck, and mobile espresso bar at Eastern Cape events.',
 };
 
 export default function GalleryPage() {

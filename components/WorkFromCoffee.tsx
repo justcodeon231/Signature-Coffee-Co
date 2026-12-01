@@ -28,8 +28,10 @@ export default function WorkFromCoffee() {
               Work From Coffee?
             </h2>
             <p className="text-white/75 text-sm md:text-base mb-8 leading-relaxed">
-              Settle in on our Berea timber deck with free fibre WiFi, power points, and freshly
-              pulled specialty coffee. Your productive neighbourhood sanctuary on Pearce Street.
+              Looking for a quiet coffee shop with free fibre WiFi in Berea, East London? Settle in
+              on our Pearce Street timber deck with charging ports, high-speed internet, and freshly
+              pulled specialty espresso — right around the corner from Vincent, Selborne, and
+              Stirling.
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 mb-10">

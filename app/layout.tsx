@@ -27,20 +27,27 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline} — Berea, East London`,
-    template: `%s | ${siteConfig.name}`,
+  alternates: {
+    canonical: '/',
   },
-  description: siteConfig.description,
+  title: {
+    default: `${siteConfig.name} | Specialty Coffee Shop & Gourmet Pies in Berea, East London`,
+    template: `%s | ${siteConfig.name} — Berea, East London`,
+  },
+  description:
+    'Looking for the best specialty coffee shop in Berea, East London? Visit Signature Coffee Co at 19 Pearce Street for velvety espresso, famous gourmet pies, moist muffins, Uber Eats delivery, and mobile coffee bar catering across the Eastern Cape.',
   keywords: [
     'Signature Coffee Co',
-    'coffee shop East London',
-    'Berea coffee shop',
+    'coffee shop Berea East London',
+    'best coffee in East London',
     '19 Pearce Street Berea',
     'specialty coffee East London',
+    'best pies in East London',
+    'Uber Eats coffee East London',
     'mobile coffee bar East London',
     'event coffee catering Eastern Cape',
-    'fresh pastries Berea',
+    'coffee shop with WiFi Berea',
+    'Vincent Stirling Nahoon coffee shop',
   ],
   openGraph: {
     type: 'website',
@@ -78,9 +85,30 @@ const jsonLd = {
   url: siteConfig.url,
   telephone: siteConfig.phoneDisplay,
   priceRange: 'R',
-  servesCuisine: ['Coffee', 'Breakfast', 'Pastries', 'Light Meals'],
+  servesCuisine: ['Specialty Coffee', 'Gourmet Pies', 'Pastries', 'Iced Drinks', 'Tea'],
   image: `${siteConfig.url}/images/coffee-double-latte.jpg`,
   logo: `${siteConfig.url}/images/logo.jpg`,
+  hasMenu: `${siteConfig.url}/#menu`,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -32.9896,
+    longitude: 27.9058,
+  },
+  areaServed: [
+    'Berea, East London',
+    'Vincent, East London',
+    'Stirling, East London',
+    'Selborne, East London',
+    'Nahoon, East London',
+    'Beacon Bay, East London',
+    'East London, Eastern Cape',
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    bestRating: '5',
+    ratingCount: '25',
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteConfig.address.street,
@@ -103,7 +131,11 @@ const jsonLd = {
       closes: '12:00',
     },
   ],
-  sameAs: [siteConfig.socials.instagram.url, siteConfig.socials.facebook.url],
+  sameAs: [
+    siteConfig.socials.instagram.url,
+    siteConfig.socials.facebook.url,
+    siteConfig.delivery.uberEatsUrl,
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

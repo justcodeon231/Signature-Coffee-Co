@@ -8,9 +8,12 @@ import WorkFromCoffee from '@/components/WorkFromCoffee';
 import Reviews from '@/components/Reviews';
 
 export const metadata: Metadata = {
-  title: 'About Us — Marv’s Story',
+  title: 'About Marv & Signature Coffee Co',
+  alternates: {
+    canonical: '/about',
+  },
   description:
-    'Meet Marv and discover the story behind Signature Coffee Co — established in 2025 at 19 Pearce Street, Berea, East London.',
+    'Meet Marv and discover how Signature Coffee Co became Berea, East London’s hidden-gem specialty coffee shop at 19 Pearce Street — famous for silky lattes, gourmet pies, and mobile espresso catering.',
 };
 
 const pillars = [

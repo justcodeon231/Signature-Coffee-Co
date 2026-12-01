@@ -98,8 +98,9 @@ export default function Hero() {
               transition={{ delay: 0.24, duration: 0.7 }}
               className="text-base sm:text-lg md:text-xl text-white/80 max-w-xl leading-relaxed mb-10"
             >
-              Velvety specialty espresso, moist daily muffins, famous gourmet pies — and a mobile
-              Italian espresso bar ready for your next East London event.
+              Looking for specialty coffee in Berea, East London? Visit us at 19 Pearce Street for
+              velvety espresso, moist daily muffins, and East London&apos;s favourite gourmet pies —
+              or book our mobile espresso bar for your next Eastern Cape event.
             </motion.p>
 
             <motion.div

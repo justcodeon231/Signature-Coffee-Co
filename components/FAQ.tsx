@@ -6,50 +6,64 @@ import { Plus, Minus } from 'lucide-react';
 
 const faqs = [
   {
-    q: 'Can I order Signature Coffee Co for delivery?',
-    a: 'Yes! You can order our coffees, iced drinks, famous gourmet pies, muffins, and brownies for delivery across East London directly on Uber Eats.',
+    q: 'Can I order Signature Coffee Co coffee and pies on Uber Eats in East London?',
+    a: 'Yes! You can order our specialty coffees, iced lattes, famous gourmet pies (Lamb Curry, Beef Beer & Bacon, Cheese Chicken & Jalapeño), muffins, and brownies for delivery across Berea, Vincent, Stirling, Nahoon, and East London directly on Uber Eats.',
   },
   {
-    q: 'Do you bring your mobile coffee bar to events?',
-    a: 'Yes! We are mobile and love travelling to your venue — from padel and sports tournaments to corporate mornings, weddings, markets, and private celebrations around East London. Use our booking form above to request a quote via WhatsApp.',
+    q: 'Can I hire your mobile coffee bar for an event in East London or the Eastern Cape?',
+    a: 'Absolutely. We travel to your venue with our commercial Italian espresso machine, grinder, fresh beans, and baristas — ideal for padel and sports tournaments, corporate functions, weddings, markets, and private celebrations across East London and the Eastern Cape.',
   },
   {
-    q: 'What are your trading hours and holiday dates?',
-    a: 'We are open Monday to Friday (07:00 – 17:00) and Saturday (07:30 – 12:00). We are closed on Sundays. Please note we also close for our annual festive break from 20 December until 4 January, reopening on 5 January.',
+    q: 'What are Signature Coffee Co’s trading hours in Berea, East London?',
+    a: 'We are open Monday to Friday (07:00 – 17:00) and Saturday (07:30 – 12:00), and closed on Sundays. Please note we also close for our annual festive break from 20 December until 4 January, reopening on 5 January.',
   },
   {
-    q: 'Do you offer takeaway?',
-    a: 'Yes! All our coffees, iced drinks, fresh muffins, gourmet pies, and café bites are available for quick takeaway from 19 Pearce Street.',
+    q: 'Where is Signature Coffee Co located and is there parking on Pearce Street?',
+    a: 'You will find us at 19 Pearce Street, Berea, East London, 5241 — just minutes from Vincent, Stirling, and Selborne, with convenient street parking directly outside the café.',
   },
   {
-    q: 'Do you have high-speed WiFi?',
-    a: 'Absolutely. We have dedicated fibre WiFi available for our guests — ideal for remote work, meetings, or studying on our timber deck.',
+    q: 'Does Signature Coffee Co have free fibre WiFi for working in Berea?',
+    a: 'Yes! We offer dedicated high-speed fibre WiFi and comfortable timber-deck seating, making Signature Coffee Co a favourite work-friendly coffee shop in Berea for remote workers, freelancers, and students.',
   },
   {
-    q: 'What milk alternatives do you offer?',
-    a: 'We offer plant-based milk alternatives alongside full cream and low-fat milk so you can enjoy your latte or flat white just the way you like it.',
-  },
-  {
-    q: 'Is there parking available at 19 Pearce Street?',
-    a: 'Yes, there is convenient street parking directly outside the café on Pearce Street in Berea.',
+    q: 'What pies, muffins, and milk options do you serve?',
+    a: 'We are known in East London for our Lamb Curry, Beef Beer & Bacon, Cheese Chicken & Jalapeño, and Cheese Grilled pies, classic sausage rolls, moist freshly baked muffins, rich brownies, and velvety espresso drinks with dairy and plant-based milk alternatives.',
   },
 ];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section id="faq" className="surface-linen py-24 scroll-mt-24 border-t border-coffee-700/10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="container mx-auto px-6 max-w-3xl">
         <div className="text-center mb-14">
           <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
-            Quick Answers
+            Quick Answers · Berea, East London
           </p>
           <h2 className="text-4xl md:text-5xl font-serif mb-4 text-coffee-950">
             Common Questions
           </h2>
           <p className="text-coffee-800/65">
-            Everything you need to know before visiting us or booking our mobile coffee bar.
+            Everything you need to know about visiting our Berea coffee shop, ordering on Uber Eats,
+            or hiring our mobile espresso bar in East London.
           </p>
         </div>
 

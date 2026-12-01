@@ -41,11 +41,15 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div>
               <p className="text-coffee-700 text-[10px] font-bold uppercase tracking-[0.32em] mb-3">
-                Visual Story
+                Visual Story · Berea, East London
               </p>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-coffee-950 leading-[0.98]">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-coffee-950 leading-[0.98] mb-2">
                 Inside Signature Coffee Co
               </h2>
+              <p className="text-coffee-700/75 text-sm sm:text-base max-w-xl">
+                Real moments from our Pearce Street coffee shop in Berea — silky latte pours,
+                famous savoury pies, and mobile espresso setups across East London.
+              </p>
             </div>
             <Link
               href="/gallery"
@@ -173,9 +177,10 @@ export default function Home() {
               </h2>
 
               <p className="text-white/75 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-                Signature Coffee Co is built to move. Instead of hosting events in-store, we roll
-                our commercial Italian espresso machine, fresh beans, and baristas straight to your
-                venue anywhere in East London.
+                Planning a wedding, padel tournament, or corporate morning in East London? Hire our
+                mobile coffee bar — we roll our commercial Italian espresso machine, fresh beans,
+                and baristas straight to venues across Berea, Nahoon, Vincent, Beacon Bay, and the
+                greater Eastern Cape.
               </p>
 
               <div className="flex flex-wrap gap-2.5 mb-10">
@@ -267,10 +272,10 @@ export default function Home() {
                 Marv&apos;s Craft: Coffee Textured to Perfection
               </h2>
               <p className="text-coffee-800/80 text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
-                Founded by Marv at 19 Pearce Street in Berea, Signature Coffee Co is the hidden
-                neighbourhood gem known for top-tier espresso, warm service with a smile, moist
-                daily muffins, and delicious gourmet pies — now travelling across East London with
-                our mobile coffee bar.
+                Searching for the best hidden-gem coffee shop in Berea, East London? Founded by Marv
+                at 19 Pearce Street, Signature Coffee Co is loved for top-tier specialty espresso,
+                warm service with a smile, moist daily muffins, and famous Lamb Curry &amp; Beef,
+                Beer &amp; Bacon pies — now travelling across East London with our mobile coffee bar.
               </p>
               <blockquote className="font-serif italic text-2xl text-coffee-900 border-l-2 border-accent-sand pl-5 py-1 mb-9 max-w-xl">
                 &ldquo;Whether we&apos;re pouring on our Berea deck or pulling shots at your event,
@@ -302,6 +307,9 @@ export default function Home() {
                 Visit Our Café
               </h2>
               <p className="text-coffee-800/75 text-sm leading-relaxed">{siteConfig.address.full}</p>
+              <p className="text-coffee-700/65 text-xs mt-1.5">
+                Minutes from Vincent, Stirling, Selborne &amp; Nahoon with easy street parking.
+              </p>
             </div>
 
             <div>

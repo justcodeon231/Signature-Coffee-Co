@@ -66,19 +66,22 @@ export default function OurStory() {
             </h2>
             <div className="space-y-5 text-coffee-900/75 text-base md:text-lg leading-relaxed">
               <p>
-                Founded in {siteConfig.established} by <strong className="text-coffee-900 font-semibold">Marv</strong>,
-                Signature Coffee Co grew out of a genuine love for specialty espresso and the
+                Wondering where to find the best specialty coffee in Berea, East London? Founded in{' '}
+                {siteConfig.established} by <strong className="text-coffee-900 font-semibold">Marv</strong>,
+                Signature Coffee Co grew out of a genuine love for Italian espresso and the
                 easy-going warmth of the Eastern Cape. Right from our wooden counter at{' '}
-                <strong className="text-coffee-900 font-semibold">19 Pearce Street in Berea</strong>,
-                the goal has always been simple: dial in every shot, texture every pour to silky
-                perfection, and greet every guest like a regular.
+                <strong className="text-coffee-900 font-semibold">19 Pearce Street in Berea</strong>{' '}
+                (minutes from Vincent, Stirling, and Selborne), the goal has always been simple:
+                dial in every shot, texture every pour to silky perfection, and greet every guest
+                like a regular.
               </p>
               <p>
-                What started as a sunlit timber-deck coffee spot — pairing velvety flat whites and
-                iced lattes with freshly baked muffins, flaky gourmet pies, and hearty café bites —
-                soon grew beyond four walls. Today, Marv and the team take that exact same café
-                standard on the road, rolling our Italian espresso bar straight to floodlit padel
-                courts, corporate mornings, weddings, and community gatherings across East London.
+                What started as a sunlit timber-deck coffee shop in East London — pairing velvety
+                flat whites, cappuccinos, and iced lattes with moist daily muffins and famous Lamb
+                Curry, Beef, Beer &amp; Bacon, and Chicken Jalapeño pies — soon grew beyond four
+                walls. Today, Marv and the team also bring that exact café standard on the road with
+                our mobile coffee bar for padel tournaments, corporate mornings, weddings, and
+                private events across Nahoon, Beacon Bay, and the Eastern Cape.
               </p>
               <blockquote className="font-serif italic text-2xl text-coffee-900 border-l-4 border-accent-sand pl-6 py-1 my-8">
                 &ldquo;Whether we&apos;re pouring on our Berea deck or pulling shots at your event,
